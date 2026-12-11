@@ -1,4 +1,4 @@
-"""FileShare — upload anything up to 200 MB, get a shareable download link.
+"""FileShare — upload anything up to 300 MB, get a shareable download link.
 Free-tier friendly: Flask + Gunicorn, files on local disk, metadata in JSON.
 No login needed to download. Anyone with the link can download.
 """
@@ -16,7 +16,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 DATA_FILE = os.path.join(DATA_DIR, "files.json")
-MAX_BYTES = 200 * 1024 * 1024  # 200 MB
+MAX_BYTES = 300 * 1024 * 1024  # 300 MB
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -57,12 +57,12 @@ def _fmt_size(n):
 
 @app.route("/")
 def index():
-    return render_template("index.html", max_mb=200)
+    return render_template("index.html", max_mb=300)
 
 
 @app.route("/health")
 def health():
-    return jsonify({"status": "ok", "max_mb": 200})
+    return jsonify({"status": "ok", "max_mb": 300})
 
 
 @app.route("/api/upload", methods=["POST"])
@@ -148,8 +148,8 @@ def download_file(code):
 @app.errorhandler(413)
 def too_large(e):
     if request.path.startswith("/api/"):
-        return jsonify({"ok": False, "error": "File too large — max 200 MB"}), 413
-    return "File too large — max 200 MB", 413
+        return jsonify({"ok": False, "error": "File too large — max 300 MB"}), 413
+    return "File too large — max 300 MB", 413
 
 
 @app.errorhandler(404)

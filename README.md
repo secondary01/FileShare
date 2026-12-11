@@ -1,6 +1,6 @@
 # FileShare
 
-Upload anything up to **200 MB** — APK, ZIP, video, photo, PDF — and get a shareable download link. Anyone with the link can download, no login needed.
+Upload anything up to **300 MB** — APK, ZIP, video, photo, PDF — and get a shareable download link. Anyone with the link can download, no login needed.
 
 ## How it works
 
@@ -24,7 +24,7 @@ python app.py
 
 ## Notes
 
-- Max file size: 200 MB (enforced client-side and server-side, 413 if bigger)
+- Max file size: 300 MB (enforced client-side and server-side, 413 if bigger)
 - Files are stored on the server disk under `uploads/`, metadata in `data/files.json`
 - Render free tier disk is ephemeral: files survive while the service runs, but a redeploy / restart can wipe them. For permanent storage, plug in an external store (S3 / R2 / Supabase Storage) later.
 - Free tier sleeps when idle — first load after a while can take ~1 minute to wake up.
